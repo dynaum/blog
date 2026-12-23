@@ -33,8 +33,11 @@ both: the cheap tier wrote code that shipped in a public release.
 
 The load-bearing section.
 
-- **Not a Splash or pi install guide.** Name them, link them, do not walk
-  through setup.
+- **Not a full Splash or pi install guide.** Revised 2026-12-23 after Elber
+  asked for repeatable examples: the post now carries the minimum commands a
+  reader needs to run the pattern (brew install and serve, npm install, the
+  provider block, one delegate command). It still does not cover model
+  downloads, troubleshooting, or alternative engines.
 - **Not a benchmark post.** The Dec 20 post did the measurements. Use only the
   numbers this argument needs.
 - **Not an "army of agents" post.** Parallel workers failed here. Say so.
@@ -93,12 +96,20 @@ and they were a 35B open-weight model on a laptop with no fan.
    task against 1 to 4 alone, because Splash plans one concurrent request at
    128K context. The skill now says run one at a time. Parallelism pays only
    while one worker compiles and another uses the GPU.
-8. **What this does not solve.** pi has no permission system, so workers ran
+8. **Running it yourself.** Added 2026-12-23 on Elber's request. Four parts:
+   the engine (`brew install incoai/tap/splash` plus the serve line), the
+   worker (`npm i -g @earendil-works/pi-coding-agent` plus the
+   `~/.pi/agent/models.json` provider block), the repo prerequisites
+   (committed, `AGENTS.md`, `CONTRACT.md`, judge tests in an unmentioned
+   folder), and the loop (one `pi` invocation per task, then check, diff,
+   judge, commit). Sits after the parallel section so the argument lands
+   before the mechanics, and immediately before the permission caveat.
+9. **What this does not solve.** pi has no permission system, so workers ran
    with full user rights inside the repo. Only delegate in project folders.
    Link "Don't Give Your Agent Root". And the honest part: the plan, the
    contract and the judge tests were the thinking, and the cheap tier did none
    of it.
-9. **Close.** The dividing line is not how big the task is. It is whether a
+10. **Close.** The dividing line is not how big the task is. It is whether a
    contract and a judge exist. Where they do, the typing goes to the cheap
    tier. Where they do not, no model saves you.
 
@@ -161,9 +172,15 @@ Series palette appended by the tool. Check the render before committing.
 
 ## Open questions
 
-1. Title: primary or an alternate?
-2. The `cargo test` count of 94 comes from `NOTES.md`. Re-run the suite before
-   publishing, or take the release gate's word?
+1. Resolved: primary title, "Claude Planned It. Qwen Typed It."
+
+## Length
+
+Essay target is 800 to 1000 words. The argument sections come to about 920.
+The examples section Elber asked for brings the prose to about 1,200. Accepted
+as a deliberate overrun: the post is now a field note plus a runnable recipe.
+2. Resolved: re-ran `cargo test` on 2026-12-23. 94 passed, 0 failed, which
+   matches `NOTES.md`.
 
 ## Decisions
 
@@ -171,3 +188,6 @@ Series palette appended by the tool. Check the render before committing.
 - Keep the permission caveat about pi.
 - One table only, prose for the rest.
 - Date 2026-12-23, matching the 0.6.0 release.
+- Examples section added on request, 2026-12-23, at the cost of the word target.
+- Three code blocks of setup plus one delegate command. No install
+  troubleshooting.
