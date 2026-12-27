@@ -129,7 +129,7 @@ Embrulhe isso em um script uma vez e cada tarefa vira um comando. Escreva també
 
 ## O que isso não resolve
 
-O pi não tem sistema de permissões. Os workers rodaram com todos os meus direitos. Cada regra no `AGENTS.md` é texto em um prompt, não uma sandbox, e [um prompt não é uma permissão](/pt-br/posts/2026-06-04-dont-give-your-agent-root/). Por isso eu só delego dentro de uma pasta de projeto, no git, com tudo commitado antes da primeira tarefa, o que deixa uma execução ruim a um `git checkout .` de distância. Isso é cinto de segurança, não freio.
+O pi não tem sistema de permissões. Os workers rodaram com todos os meus direitos. Cada regra no `AGENTS.md` é texto em um prompt, não uma sandbox, e [um prompt não é uma permissão](/pt-br/posts/2026-06-04-dont-give-your-agent-root/). Por isso eu só delego dentro de uma pasta de projeto, no git, com tudo commitado antes da primeira tarefa, o que deixa uma execução ruim a um `git checkout .` de distância. Isso é cinto de segurança, não freio. Depois de publicar este post eu movi os workers para uma VM descartável, e [medi o que isso impede e o que não impede](/pt-br/posts/2026-12-27-a-rule-it-only-read/).
 
 A parte honesta é a divisão em si. O plano, o contrato e os testes de juiz eram o pensamento, e a camada barata não fez nada disso. [O laptop tem limites duros](/pt-br/posts/2026-12-20-full-speed-lasts-a-minute/) e o modelo que roda nele tem limites mais duros ainda.
 

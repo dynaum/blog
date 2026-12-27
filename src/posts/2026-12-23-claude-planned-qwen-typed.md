@@ -129,7 +129,7 @@ Wrap that in a script once and each task becomes one command. Write the orchestr
 
 ## What it does not fix
 
-pi has no permission system. The workers ran with my full rights. Every rule in `AGENTS.md` is text in a prompt, not a sandbox, and [a prompt is not a permission](/posts/2026-06-04-dont-give-your-agent-root/). So I delegate only inside a project folder, in git, with everything committed before the first task, which makes a bad run one `git checkout .` away. That is a seatbelt, not a brake.
+pi has no permission system. The workers ran with my full rights. Every rule in `AGENTS.md` is text in a prompt, not a sandbox, and [a prompt is not a permission](/posts/2026-06-04-dont-give-your-agent-root/). So I delegate only inside a project folder, in git, with everything committed before the first task, which makes a bad run one `git checkout .` away. That is a seatbelt, not a brake. Since publishing this I moved the workers into a throwaway VM, and [measured what that does and does not stop](/posts/2026-12-27-a-rule-it-only-read/).
 
 The honest part is the split itself. The plan, the contract, and the judge tests were the thinking, and the cheap tier did none of it. [The laptop has hard limits](/posts/2026-12-20-full-speed-lasts-a-minute/) and the model running on it has harder ones.
 
